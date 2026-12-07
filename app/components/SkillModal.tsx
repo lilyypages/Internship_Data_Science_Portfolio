@@ -1,59 +1,76 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import type { Skill } from "@/lib/skills";
 
 type Props = {
-  skill: Skill | null;
+  skill: Skill;
   categoryLabel: string;
   onClose: () => void;
 };
 
-// Helper: deteksi URL video (mp4/webm/ogg/mov atau Cloudinary /video/upload/)
-const isVideo = (url: string) =>
-  /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url) || url.includes("/video/upload/");
+const isVideo = (url?: string) =>
+  Boolean(
+    url &&
+      (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url) ||
+        url.includes("/video/upload/"))
+  );
 
 export default function SkillModal({ skill, categoryLabel, onClose }: Props) {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
   const [currentImg, setCurrentImg] = useState(0);
 
-  // Logika: Pakai gallery kalau ada, kalau nggak pakai image utama
   const images =
-    skill?.gallery && skill.gallery.length > 0
+    skill.gallery && skill.gallery.length > 0
       ? skill.gallery
-      : skill?.image
+      : skill.image
       ? [skill.image]
       : [];
 
-  useEffect(() => {
-    if (!skill) return;
+  const nextImg = useCallback(() => {
+    if (images.length > 1) {
+      setCurrentImg((prev) => (prev + 1) % images.length);
+    }
+  }, [images.length]);
 
-    setCurrentImg(0);
+  const prevImg = useCallback(() => {
+    if (images.length > 1) {
+      setCurrentImg((prev) => (prev - 1 + images.length) % images.length);
+    }
+  }, [images.length]);
+
+  useEffect(() => {
+    const previousFocus = document.activeElement as HTMLElement | null;
+    closeBtnRef.current?.focus();
+
     if (scrollRef.current) {
       scrollRef.current.scrollTop = 0;
     }
 
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        onClose();
+      } else if (e.key === "ArrowRight") {
+        nextImg();
+      } else if (e.key === "ArrowLeft") {
+        prevImg();
+      }
     };
+
     document.addEventListener("keydown", handleKey);
     document.body.style.overflow = "hidden";
 
     return () => {
       document.removeEventListener("keydown", handleKey);
       document.body.style.overflow = "";
+      previousFocus?.focus();
     };
-  }, [skill, onClose]);
+  }, [onClose, nextImg, prevImg]);
 
-  if (!skill) return null;
-
-  const nextImg = () => {
-    if (images.length > 1) setCurrentImg((prev) => (prev + 1) % images.length);
-  };
-  const prevImg = () => {
-    if (images.length > 1)
-      setCurrentImg((prev) => (prev - 1 + images.length) % images.length);
-  };
+  const safeIdx = currentImg < images.length ? currentImg : 0;
+  const currentMedia = images[safeIdx];
 
   return (
     <div className="modal-overlay" onClick={onClose}>
@@ -62,19 +79,27 @@ export default function SkillModal({ skill, categoryLabel, onClose }: Props) {
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
+        aria-labelledby="modal-title"
       >
-        <button className="modal-close" onClick={onClose} aria-label="Close">
+        <button
+          ref={closeBtnRef}
+          type="button"
+          className="modal-close"
+          onClick={onClose}
+          aria-label="Close modal"
+        >
           ✕
         </button>
 
         <div className="modal-scroll-area" ref={scrollRef}>
-          {/* --- BAGIAN CAROUSEL GAMBAR / VIDEO --- */}
-          {images.length > 0 && (
+          {currentMedia && (
             <div className="modal-carousel">
-              {isVideo(images[currentImg]) ? (
+              {isVideo(currentMedia) ? (
                 <video
-                  key={images[currentImg]}
-                  src={images[currentImg]}
+                  key={currentMedia}
+                  src={currentMedia}
+                  poster={skill.image}
+                  preload="metadata"
                   className="carousel-image"
                   controls
                   autoPlay
@@ -82,24 +107,38 @@ export default function SkillModal({ skill, categoryLabel, onClose }: Props) {
                   playsInline
                 />
               ) : (
-                <img
-                  src={images[currentImg]}
-                  alt={`${skill.title} - ${currentImg + 1}`}
-                  className="carousel-image"
-                />
+                <div className="carousel-image-wrap">
+                  <Image
+                    src={currentMedia}
+                    alt={`${skill.title} - ${safeIdx + 1}`}
+                    fill
+                    sizes="(max-width: 900px) 92vw, 860px"
+                    className="carousel-image"
+                    priority
+                  />
+                </div>
               )}
 
-              {/* Tombol Navigasi (Cuma muncul kalau item lebih dari 1) */}
               {images.length > 1 && (
                 <>
-                  <button className="carousel-btn prev" onClick={prevImg}>
+                  <button
+                    type="button"
+                    className="carousel-btn prev"
+                    onClick={prevImg}
+                    aria-label="Previous slide"
+                  >
                     ❮
                   </button>
-                  <button className="carousel-btn next" onClick={nextImg}>
+                  <button
+                    type="button"
+                    className="carousel-btn next"
+                    onClick={nextImg}
+                    aria-label="Next slide"
+                  >
                     ❯
                   </button>
-                  <div className="carousel-counter">
-                    {currentImg + 1} / {images.length}
+                  <div className="carousel-counter" aria-live="polite">
+                    {safeIdx + 1} / {images.length}
                   </div>
                 </>
               )}
@@ -109,9 +148,8 @@ export default function SkillModal({ skill, categoryLabel, onClose }: Props) {
           <div className="modal-body">
             <span className="modal-category">{categoryLabel}</span>
 
-            {/* --- BAGIAN JUDUL & LINK --- */}
             <div className="modal-title-row">
-              <h2>{skill.title}</h2>
+              <h2 id="modal-title">{skill.title}</h2>
               {skill.link && (
                 <a
                   href={skill.link}
@@ -126,37 +164,34 @@ export default function SkillModal({ skill, categoryLabel, onClose }: Props) {
 
             <p className="modal-desc">{skill.fullDesc}</p>
 
-            {/* --- PROBLEM & SOLUTION --- */}
             {(skill.problem || skill.solution) && (
               <div className="modal-case-study">
                 {skill.problem && (
                   <div className="case-item">
-                    <h4>The Problem</h4>
+                    <h3>The Problem</h3>
                     <p>{skill.problem}</p>
                   </div>
                 )}
                 {skill.solution && (
                   <div className="case-item">
-                    <h4>The Solution</h4>
+                    <h3>The Solution</h3>
                     <p>{skill.solution}</p>
                   </div>
                 )}
               </div>
             )}
 
-            {/* --- TOOLS --- */}
             <div className="modal-section">
-              <h4>Tools &amp; Platform</h4>
-              <div className="tech-stack modal-tech">
+              <h3>Tools &amp; Platform</h3>
+              <div className="modal-tech">
                 {skill.tools.map((t) => (
                   <span key={t}>{t}</span>
                 ))}
               </div>
             </div>
 
-            {/* --- HIGHLIGHTS --- */}
             <div className="modal-section">
-              <h4>Highlights</h4>
+              <h3>Highlights</h3>
               <ul className="modal-highlights">
                 {skill.highlights.map((h) => (
                   <li key={h}>{h}</li>

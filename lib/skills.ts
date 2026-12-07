@@ -51,17 +51,21 @@ export const skillCategories: SkillCategory[] = [
       { name: "Git", iconUrl: "/assets/logo/Git-logo.png" },
     ],
     skills: [
-      { /// FIXX
+      {
         id: "ds-ai",
-        title: "Augmented Intelligence: Klasifikasi Penyakit Tanaman Tomat", 
+        title: "Augmented Intelligence: Klasifikasi Penyakit Tanaman Tomat",
         shortDesc: "Perbandingan Kinerja Klasifikasi Penyakit Tanaman Tomat dengan Arsitektur CNN Unimodal dan Multimodal.",
         fullDesc: "Membandingkan CNN unimodal (citra daun) dan multimodal (citra daun, suhu, kelembapan) untuk klasifikasi empat penyakit tomat. Memakai ResNet-18 dan MobileNetV2, fusi fitur, serta artificial coupling data BMKG. F1-score naik dari 0.8711 ke 0.9646, signifikan secara statistik (p di bawah 0.001).",
         tools: ["Python", "PyTorch", "TensorFlow", "Scikit-Learn", "Pandas", "NumPy"],
-        highlights: ["Data: PlantVillage (Kaggle) dan data cuaca BMKG", "Model: CNN (ResNet-18, MobileNetV2), MLP, dan fusi fitur", "Evaluasi: F1-score, uji Shapiro-Wilk, dan paired one-tailed t-test "],        
+        highlights: [
+          "Data: PlantVillage (Kaggle) dan data cuaca BMKG",
+          "Model: CNN (ResNet-18, MobileNetV2), MLP, dan fusi fitur",
+          "Evaluasi: F1-score, uji Shapiro-Wilk, dan paired one-tailed t-test",
+        ],
         problem: "Penyakit daun tomat sulit dibedakan secara visual jika hanya mengandalkan citra daun saja, sehingga sering berisiko salah diagnosis dan menurunkan hasil panen.",
         solution: "Mengembangkan arsitektur multimodal yang memadukan CNN dengan variabel lingkungan (suhu dan kelembapan) untuk meningkatkan akurasi diagnosis, terbukti menaikkan F1-score secara signifikan dari 0.8711 ke 0.9646.",
-        image: "/assets/project/DataScience/Project1_Anin/PPT Kecerdasan Buatan-2.png", // <-- Muncul di card depan
-        gallery: [                                // <-- Muncul di dalam modal (bisa digeser)
+        image: "/assets/project/DataScience/Project1_Anin/PPT Kecerdasan Buatan-2.png",
+        gallery: [
           "/assets/project/DataScience/Project1_Anin/PPT Kecerdasan Buatan-1.png",
           "/assets/project/DataScience/Project1_Anin/PPT Kecerdasan Buatan-2.png",
           "/assets/project/DataScience/Project1_Anin/PPT Kecerdasan Buatan-3.png",
@@ -73,7 +77,7 @@ export const skillCategories: SkillCategory[] = [
         ],
         link: "https://drive.google.com/drive/folders/1fB3Yb174XLgoHtjKfryG_MYOhqw8iqBI?usp=drive_link",
       },
-      { /// FIXX
+      {
         id: "ds-nlp-rag-pdp",
         title: "Retrieval-Augmented Generation (RAG) Hukum Pelindungan Data Pribadi",
         shortDesc: "Sistem tanya jawab berbasis RAG untuk regulasi Pelindungan Data Pribadi (UU No. 27 Tahun 2022 & PP No. 71 Tahun 2019) dengan sitasi inline.",
@@ -86,8 +90,8 @@ export const skillCategories: SkillCategory[] = [
         ],
         problem: "Menelusuri pasal spesifik dalam regulasi Pelindungan Data Pribadi secara manual memakan waktu, sementara penggunaan LLM generik tanpa grounding rentan mengalami halusinasi dan tidak menyertakan dasar hukum yang valid.",
         solution: "Membangun pipeline RAG yang menggabungkan pencarian semantik pada LanceDB dengan Google Gemini API untuk menghasilkan jawaban hukum yang akurat lengkap dengan sitasi inline pasal terkait, lalu menyajikannya dalam aplikasi web terkontainerisasi (Docker) di cloud.",
-        image: "/assets/project/DataScience/Project2_Lois/NLP_RAG_2.png", // <-- Muncul di card depan
-        gallery: [                                 // <-- Muncul di dalam modal (bisa digeser)
+        image: "/assets/project/DataScience/Project2_Lois/NLP_RAG_2.png",
+        gallery: [
           "/assets/project/DataScience/Project2_Lois/NLP_RAG_1.png",
           "/assets/project/DataScience/Project2_Lois/NLP_RAG_2.png",
           "/assets/project/DataScience/Project2_Lois/NLP_RAG_3.png",
@@ -97,7 +101,7 @@ export const skillCategories: SkillCategory[] = [
         ],
         link: "https://github.com/prayudahlah/rag-kelompok1",
       },
-      { /// FIXX
+      {
         id: "ds-market-basket-fpgrowth",
         title: "Identifikasi & Visualisasi Pola Asosiasi Produk E-Commerce (FP-Growth & Network Graph)",
         shortDesc: "Analisis Market Basket pada data transaksi e-commerce UK menggunakan algoritma FP-Growth dan visualisasi interaktif Network Graph untuk mengidentifikasi peluang bundling produk.",
@@ -110,8 +114,8 @@ export const skillCategories: SkillCategory[] = [
         ],
         problem: "Pola pembelian produk secara bersamaan dalam transaksi e-commerce semakin kompleks, sementara penyajian aturan asosiasi dalam bentuk tabel atau matriks mentah sulit dipahami secara intuitif untuk melihat keterkaitan antar-item.",
         solution: "Menerapkan algoritma FP-Growth untuk mengekstrak pola asosiasi frekuensi tinggi secara efisien dan memvisualisasikannya sebagai network graph interaktif agar klaster produk tematik, item kunci, dan peluang bundling terlihat jelas.",
-        image: "/assets/project/DataScience/Project3_Anin/PPT Matematika Diskrit-4.png", // <-- Muncul di card depan
-        gallery: [                                 // <-- Muncul di dalam modal (bisa digeser)
+        image: "/assets/project/DataScience/Project3_Anin/PPT Matematika Diskrit-4.png",
+        gallery: [
           "/assets/project/DataScience/Project3_Anin/PPT Matematika Diskrit-1.png",
           "/assets/project/DataScience/Project3_Anin/PPT Matematika Diskrit-2.png",
           "/assets/project/DataScience/Project3_Anin/PPT Matematika Diskrit-3.png",
@@ -141,14 +145,14 @@ export const skillCategories: SkillCategory[] = [
       { name: "Power BI", iconUrl: "/assets/logo/PowerBI-logo.png" },
       { name: "Tableau", iconUrl: "/assets/logo/Tableau-logo.png" },
       { name: "Looker", iconUrl: "/assets/logo/Looker-logo.png" },
-      { name: "Metabase", iconUrl: "/assets/logo/Metabase-logo.png" },
+      { name: "Metabase", iconUrl: "/assets/logo/Metabase-logo.webp" },
       { name: "Excel", iconUrl: "/assets/logo/Excel-logo.png" },
       { name: "SQL Server", iconUrl: "/assets/logo/SqlServer-logo.jpg" },
       { name: "SAS", iconUrl: "/assets/logo/Sas-logo.png" },
       { name: "Pentaho", iconUrl: "/assets/logo/Pentaho-logo.jpg" },
     ],
     skills: [
-      { // FIXX
+      {
         id: "bi-agriflow-dashboard",
         title: "Analisis Distribusi Pupuk Bersubsidi Nasional",
         shortDesc: "Penyusunan dashboard interaktif Power BI dengan kapabilitas drill-through multi-level (nasional hingga kecamatan) untuk memantau serapan dan ketidaksesuaian distribusi pupuk.",
@@ -161,30 +165,35 @@ export const skillCategories: SkillCategory[] = [
         ],
         problem: "Ketidaksesuaian antara volume pengiriman dan penerimaan/penebusan pupuk bersubsidi di lapangan sulit dideteksi secara cepat karena pelaporan operasional belum memiliki metrik analitik lintas proses dan rincian geografis yang terstruktur.",
         solution: "Merancang dashboard analitik interaktif di Power BI dengan berbagai measure DAX, filter slicer dinamis, dan fitur drill-through multi-level dari tingkat nasional hingga kecamatan untuk memantau realisasi target dan mengidentifikasi hambatan distribusi secara langsung.",
-        image: "/assets/project/DataAnalyst/Project1_PowerBi/1.png", // <-- Muncul di card depan
-        gallery: [                                 // <-- Muncul di dalam modal (bisa digeser)
+        image: "/assets/project/DataAnalyst/Project1_PowerBi/1.png",
+        gallery: [
             "/assets/project/DataAnalyst/Project1_PowerBi/1.png",
             "/assets/project/DataAnalyst/Project1_PowerBi/2.png",
             "/assets/project/DataAnalyst/Project1_PowerBi/3.png",
             "/assets/project/DataAnalyst/Project1_PowerBi/4.png",
         ],
     },
-      { // FIXX
+      {
         id: "bi-eda",
         title: "Data Pendidikan Makro di Indonesia Periode 2022 - 2024",
         shortDesc: "Penyusunan dashboard interaktif dan geo-mapping menggunakan teknik Advanced Excel Pivoting untuk mengorelasikan kuantitas infrastruktur sekolah dengan mutu pendidikan nasional.",
         fullDesc: "Analisis dan visualisasi data pendidikan makro Indonesia (2022–2024) menggunakan Microsoft Excel untuk mengintegrasikan data infrastruktur sekolah (SD, SMP, SMA/SMK) dan indikator mutu (HLS & RLS) di 38 provinsi ke dalam sebuah Interactive Dashboard.",
-        tools: ["Excel", "PivotTable, PivotChart, Power Query"],
-        highlights: ["Visualisasi spasial 38 provinsi", "Analisis ketimpangan pendidikan", "Interactive Excel dashboard"],        problem: "Data pendidikan dari BPS bersifat mentah, statis, dan terpisah di berbagai dokumen. Data kuantitas fasilitas (guru, murid, sekolah) belum terintegrasi dengan indikator mutu makro (HLS & RLS), sehingga ketimpangan pendidikan antar-wilayah sulit dianalisis secara cepat oleh stakeholders.",
+        tools: ["Excel", "PivotTable", "PivotChart", "Power Query"],
+        highlights: [
+          "Visualisasi spasial 38 provinsi",
+          "Analisis ketimpangan pendidikan",
+          "Interactive Excel dashboard",
+        ],
+        problem: "Data pendidikan dari BPS bersifat mentah, statis, dan terpisah di berbagai dokumen. Data kuantitas fasilitas (guru, murid, sekolah) belum terintegrasi dengan indikator mutu makro (HLS & RLS), sehingga ketimpangan pendidikan antar-wilayah sulit dianalisis secara cepat oleh stakeholders.",
         solution: "Mengonsolidasikan serta menstandarisasi data multi-file BPS menjadi basis data terstruktur (Excel Table & Pivot Table), lalu membangun Interactive Dashboard berbasis Excel dengan fitur komparasi grafik (Pie & Bar Chart), Heatmap performa provinsi, dan Geographic Map spasial untuk memetakan korelasi antara kecukupan rasio guru-murid dengan capaian kualitas pendidikan di seluruh Indonesia.",
-        image: "/assets/project/DataAnalyst/Project2_Excel/dashboard-mvd-excel.png", // <-- Muncul di card depan
-        gallery: [                                // <-- Muncul di dalam modal (bisa digeser)
+        image: "/assets/project/DataAnalyst/Project2_Excel/dashboard-mvd-excel.png",
+        gallery: [
           "/assets/project/DataAnalyst/Project2_Excel/dashboard-mvd-excel.png",
           "/assets/project/DataAnalyst/Project2_Excel/heatmap-geo.png",
         ],
         link: "https://drive.google.com/file/d/1bahSuU0-lqipmuPeXv64sCHMVpzr7YwT/view",
       },
-      { // FIXX
+      {
         id: "bi-india-flight-prices",
         title: "Indicator of Rising Flight Prices in India",
         shortDesc: "Dashboard analitik berbasis Microsoft Excel untuk menganalisis faktor dan indikator kenaikan harga tiket penerbangan di India dengan sistem filter interaktif.",
@@ -197,13 +206,13 @@ export const skillCategories: SkillCategory[] = [
         ],
         problem: "Fluktuasi harga tiket penerbangan di India dipengaruhi oleh banyak variabel secara bersamaan (seperti waktu pemesanan, maskapai, durasi, dan transit), sehingga sulit untuk mengidentifikasi faktor pemicu utama kenaikan harga hanya dari tabel data mentah.",
         solution: "Mengolah dataset penerbangan menjadi model analisis terstruktur menggunakan Excel PivotTable, lalu menyusun dashboard visual interaktif dengan berbagai jenis grafik dan filter dinamis agar pengguna dapat membedah tren harga berdasarkan kriteria penerbangan tertentu secara cepat.",
-        image: "/assets/project/DataAnalyst/Project2_Excel/penerbangan_2.png", // <-- Muncul di card depan
-        gallery: [                                 // <-- Muncul di dalam modal (bisa digeser)
+        image: "/assets/project/DataAnalyst/Project2_Excel/penerbangan_2.png",
+        gallery: [
             "/assets/project/DataAnalyst/Project2_Excel/penerbangan_1.png",
             "/assets/project/DataAnalyst/Project2_Excel/penerbangan_2.png",
         ],
     },
-    { /// fixxx
+      {
         id: "bi-ecommerce-sales-channels",
         title: "E-Commerce Sales Channels & Customer Behavior Analytics",
         shortDesc: "Preprocessing data e-commerce berskala besar (13.2B revenue) menggunakan Python dan penyusunan dashboard interaktif di Looker Studio untuk mengevaluasi performa kanal penjualan serta perilaku pelanggan.",
@@ -216,29 +225,29 @@ export const skillCategories: SkillCategory[] = [
         ],
         problem: "Perusahaan membutuhkan evaluasi menyeluruh terhadap performa berbagai kanal penjualan dan perilaku pelanggan dari dataset e-commerce yang terpisah, sementara penggunaan fitur data blend bawaan di Looker Studio membatasi fungsionalitas filter dan kontrol interaktif pengguna.",
         solution: "Menyatukan dan membersihkan data terlebih dahulu menggunakan Python di Google Colab agar terstruktur dalam satu skema utuh, lalu membangun dashboard interaktif di Looker Studio dengan visualisasi tren, demografi, scatter plot elastisitas harga, dan peta spasial untuk menghasilkan rekomendasi bisnis yang terukur.",
-        image: "/assets/project/DataAnalyst/Project3_Looker/commercial.png", // <-- Muncul di card depan
-        gallery: [                                 // <-- Muncul di dalam modal (bisa digeser)
+        image: "/assets/project/DataAnalyst/Project3_Looker/commercial.png",
+        gallery: [
             "/assets/project/DataAnalyst/Project3_Looker/commercial.png",
         ],
     },
-    { //FIXX
+      {
         id: "bi-indonesia-employment-indicators",
         title: "Analisis Indikator Ketenagakerjaan di Indonesia (2022–2024)",
         shortDesc: "Dashboard interaktif berbasis Microsoft Excel untuk memetakan persebaran pencari kerja, lowongan tersedia, dan penempatan tenaga kerja di 34 provinsi Indonesia.",
-        fullDesc: "Merancang dan mengembangkan dashboard interaktif berbasis Microsoft Excel untuk menganalisis indikator ketenagakerjaan di 34 provinsi di Indonesia selama periode 2022–2024[cite: 1]. Dashboard dilengkapi dengan KPI cards dinamis, peta spasial sebaran wilayah (Filled Map), pemeringkatan Top 10 Provinsi Tertinggi dan Terendah, analisis tren tahunan, komposisi rasio indikator (Donut Chart), serta perbandingan kesenjangan gender (Gender Gap) yang terintegrasi dengan slicer provinsi, tahun, jenis kelamin, dan kategori indikator serta halaman statistik deskriptif[cite: 1].",
+        fullDesc: "Merancang dan mengembangkan dashboard interaktif berbasis Microsoft Excel untuk menganalisis indikator ketenagakerjaan di 34 provinsi di Indonesia selama periode 2022–2024. Dashboard dilengkapi dengan KPI cards dinamis, peta spasial sebaran wilayah (Filled Map), pemeringkatan Top 10 Provinsi Tertinggi dan Terendah, analisis tren tahunan, komposisi rasio indikator (Donut Chart), serta perbandingan kesenjangan gender (Gender Gap) yang terintegrasi dengan slicer provinsi, tahun, jenis kelamin, dan kategori indikator serta halaman statistik deskriptif.",
         tools: ["Excel", "PivotTable", "PivotChart", "Slicers", "Bing Maps"],
         highlights: [
-            "Cakupan Data: 34 Provinsi di Indonesia (Periode 2022–2024) & Statistik Deskriptif[cite: 1]",
-            "Visualisasi Multi-Dimensi: Peta Spasial, Top/Bottom 10 Provinsi, Tren & Gender Gap[cite: 1]",
-            "Interaktivitas: Multi-Slicer (Provinsi, Tahun, Jenis Kelamin & Indikator Tenaga Kerja)[cite: 1]"
+          "Cakupan Data: 34 Provinsi di Indonesia (Periode 2022–2024) & Statistik Deskriptif",
+          "Visualisasi Multi-Dimensi: Peta Spasial, Top/Bottom 10 Provinsi, Tren & Gender Gap",
+          "Interaktivitas: Multi-Slicer (Provinsi, Tahun, Jenis Kelamin & Indikator Tenaga Kerja)",
         ],
         problem: "Data indikator ketenagakerjaan antar-provinsi selama beberapa tahun bersifat tersebar dalam tabel angka statis, sehingga kesenjangan antara jumlah pencari kerja, ketersediaan lowongan, serta disparitas penempatan berdasarkan wilayah dan gender sulit dievaluasi secara cepat.",
-        solution: "Mengonsolidasikan data ketenagakerjaan menjadi model analisis terstruktur di Microsoft Excel dan menyusun dashboard interaktif dengan peta sebaran wilayah, grafik pemeringkatan provinsi, analisis tren serta gender gap, dan panel filter dinamis untuk eksplorasi data secara mandiri[cite: 1].",
-        image: "/assets/project/DataAnalyst/Project2_Excel/ketenagakerjaan.png", // <-- Muncul di card depan
-        gallery: [                                 // <-- Muncul di dalam modal (bisa digeser)
-            "/assets/project/DataAnalyst/Project2_Excel/ketenagakerjaan.png",
+        solution: "Mengonsolidasikan data ketenagakerjaan menjadi model analisis terstruktur di Microsoft Excel dan menyusun dashboard interaktif dengan peta sebaran wilayah, grafik pemeringkatan provinsi, analisis tren serta gender gap, dan panel filter dinamis untuk eksplorasi data secara mandiri.",
+        image: "/assets/project/DataAnalyst/Project2_Excel/ketenagakerjaan.png",
+        gallery: [
+          "/assets/project/DataAnalyst/Project2_Excel/ketenagakerjaan.png",
         ],
-    },
+      },
     ],
   },
   {
@@ -265,7 +274,7 @@ export const skillCategories: SkillCategory[] = [
       { name: "Azure", iconUrl: "/assets/logo/Microsoft-Azure-logo.jpg" },
     ],
     skills: [
-      { // FIX
+      {
         id: "de-agriflow-dwh",
         title: "AgriFlow: Arsitektur Data Warehouse & ETL Pipeline Distribusi Pupuk Bersubsidi",
         shortDesc: "Perancangan Data Warehouse berbasis SQL Server dengan arsitektur Medallion, Constellation Schema, dan otomatisasi ETL SSIS tanpa downtime.",
@@ -278,8 +287,8 @@ export const skillCategories: SkillCategory[] = [
         ],
         problem: "Data distribusi pupuk bersubsidi tersebar di sistem operasional yang belum terintegrasi, sementara metode muat ulang penuh (Truncate) berisiko menyebabkan downtime pada lapisan analitik saat proses pembaruan data berlangsung.",
         solution: "Membangun Data Warehouse berlapis (Medallion) dengan skema konstelasi di SQL Server, mengimplementasikan incremental load berbasis MERGE di SSIS untuk menjamin ketersediaan data tanpa henti (zero-downtime), serta mengotomatiskan penjadwalan melalui SQL Server Agent dan pemodelan SSAS.",
-        image: "/assets/project/BigData/Project1_Vio/PPT Manajemen Data-2.png", // <-- Muncul di card depan
-        gallery: [                                 // <-- Muncul di dalam modal (bisa digeser)
+        image: "/assets/project/BigData/Project1_Vio/PPT Manajemen Data-2.png",
+        gallery: [
             "/assets/project/BigData/Project1_Vio/PPT Manajemen Data-1.png",
             "/assets/project/BigData/Project1_Vio/PPT Manajemen Data-2.png",
             "/assets/project/BigData/Project1_Vio/PPT Manajemen Data-3.png",
@@ -289,17 +298,17 @@ export const skillCategories: SkillCategory[] = [
         ],
         link: "https://drive.google.com/drive/folders/1u9a8rLFC3bH04HcS7vqsp-TPyRodjeu7?usp=drive_link",
       },
-      { // FXX
-        id: "ds-basis-data-integration",
-        title: "Sistem Manajemen Basis Data Film & TV Show", 
+      {
+        id: "de-basis-data-integration",
+        title: "Sistem Manajemen Basis Data Film & TV Show",
         shortDesc: "Dream Entertainment: Sistem Manajemen Basis Data Film & TV Show Multi-Role Berbasis SQL Server.",
         fullDesc: "Merancang dan mengimplementasikan basis data relasional untuk katalog film & TV show dari TMDB dan IMDb dengan tiga skema per role: userNative, UserExecutive, dan marketing. Menerapkan view, stored procedure, table-valued function, pagination, serta kontrol akses berbasis role (JWT) untuk melayani kebutuhan katalog, dashboard eksekutif, dan dashboard marketing. Backend Flask REST API dan frontend Vue 3 digunakan sebagai antarmuka operasional dan visualisasi data.",
         tools: ["SQL Server", "Python", "Flask", "Vue.js", "JWT"],
         highlights: ["Data: TMDB & IMDb Catalog", "Database: SQL Server (View, Stored Procedure, TVF)", "Architecture: Flask REST API, Vue 3, & Role-Based Access Control (JWT)"],        
         problem: "Data film & TV show dari TMDB dan IMDb tersebar dan belum terpusat, kebutuhan akses antar-role (Native, Executive, Marketing) belum terisolasi, serta query analitik yang kompleks berisiko mengalami duplikasi logika jika ditangani di tingkat aplikasi.",
         solution: "Membangun basis data relasional terpusat di SQL Server yang dilengkapi view, stored procedure, dan table-valued function, serta diintegrasikan dengan Flask REST API dan frontend Vue 3 dengan kontrol akses berbasis role (JWT).",
-        image: "/assets/project/BigData/Project2_Dhea/project2_dhea_2.png",// <-- Muncul di card depan
-        gallery: [                                // <-- Muncul di dalam modal (bisa digeser)
+        image: "/assets/project/BigData/Project2_Dhea/project2_dhea_2.png",
+        gallery: [
           "/assets/project/BigData/Project2_Dhea/project2_dhea_1.png",
           "/assets/project/BigData/Project2_Dhea/project2_dhea_2.png",
           "/assets/project/BigData/Project2_Dhea/project2_dhea_3.png",
@@ -313,8 +322,8 @@ export const skillCategories: SkillCategory[] = [
         ],
         link: "https://drive.google.com/drive/folders/1Og4WpXHjw-7cJWgLW8QMUIaaqAWphXst?usp=drive_link",
       },
-{ // FXX
-        id: "ds-realtime-affective-analysis",
+      {
+        id: "de-realtime-affective-analysis",
         title: "Realtime Affective Analysis: Pipeline Streaming & Klasifikasi Sentimen-Emosi Ulasan E-Commerce",
         shortDesc: "Implementasi Pipeline Big Data untuk Monitoring Sentimen dan Emosi Ulasan Produk Toko ASUS Official Shop di Shopee Secara Real-Time.",
         fullDesc: "Membangun alur pemrosesan data streaming otomatis yang mengambil ulasan baru secara real-time menggunakan arsitektur CDC (MongoDB, Debezium, Apache Kafka) dan Spark Structured Streaming untuk mengklasifikasikan sentimen serta emosi menggunakan model Logistic Regression (TF-IDF, SMOTE). Hasil klasifikasi disimpan ke PostgreSQL, divisualisasikan melalui dashboard interaktif Streamlit & Plotly, serta memicu peringatan otomatis via Telegram Bot API saat terdeteksi ulasan negatif. Sistem juga mencatat versi model aktif agar metrik evaluasi (macro F1 sentimen 0,92 dan emosi 0,58) tetap selaras dengan artefak yang berjalan.",
@@ -326,8 +335,8 @@ export const skillCategories: SkillCategory[] = [
         ],
         problem: "Ulasan produk toko di marketplace datang terus-menerus dalam volume tinggi sehingga terlalu banyak dan lambat jika dipantau secara manual, serta rawan ketidaksesuaian antara versi model yang dievaluasi dengan artefak yang berjalan di produksi.",
         solution: "Membangun pipeline Big Data end-to-end berbasis CDC dan Spark Structured Streaming untuk klasifikasi sentimen-emosi real-time, dilengkapi pencatatan versi model aktif, visualisasi dashboard Streamlit, dan notifikasi peringatan instan melalui Telegram Bot API.",
-        image: "/assets/project/BigData/Project3_Yuda/lampiran4.png", // <-- Muncul di card depan
-        gallery: [                                                 // <-- Muncul di dalam modal (bisa digeser)
+        image: "/assets/project/BigData/Project3_Yuda/lampiran4.png",
+        gallery: [
           "/assets/project/BigData/Project3_Yuda/lampiran1.png",
           "/assets/project/BigData/Project3_Yuda/lampiran2.png",
           "/assets/project/BigData/Project3_Yuda/lampiran3.png",
@@ -353,13 +362,13 @@ export const skillCategories: SkillCategory[] = [
     ],
     tools: [
       { name: "FastAPI", iconUrl: "/assets/logo/FastAPI-logo.png" },
-      { name: "React", iconUrl: "/assets/logo/React-logo.jpg" },
+      { name: "React", iconUrl: "/assets/logo/React-logo.webp" },
       { name: "HTML/CSS/JS", iconUrl: "/assets/logo/HTML-CSS-JS-logo.jpg" },
       { name: "Docker", iconUrl: "/assets/logo/Docker-logo.png" },
       { name: "Git", iconUrl: "/assets/logo/Git-logo.png" },
     ],
     skills: [
-      { // FIXX
+      {
         id: "sipanda-learning-platform",
         title: "SIPANDA – Integrated Learning Management Platform",
         shortDesc:
@@ -386,7 +395,7 @@ export const skillCategories: SkillCategory[] = [
           "Proses pemantauan pembelajaran siswa masih tersebar dan tidak terintegrasi antar pemangku kepentingan, sehingga guru dan orang tua kesulitan memantau perkembangan siswa secara real-time dan terpusat.",
         solution:
           "Membangun platform Learning Management System terintegrasi (SIPANDA) berbasis Node.js 20.x LTS dan PostgreSQL 16 dengan Redis 7 sebagai cache, dilengkapi dasbor pembelajaran yang dipersonalisasi, serta pipeline deployment otomatis via Vercel dan environment terpisah (Development, Staging, Production) dengan Nginx 1.24 sebagai web server.",
-        image: "/assets/project/WebDev/overview1.png", // <-- Muncul di card depan
+        image: "/assets/project/WebDev/overview1.png",
         gallery: [
           "https://res.cloudinary.com/dikbaiqql/video/upload/f_auto,q_auto/v1781984340/Screen_Recording_2026-06-21_023144_auix2e.mp4",
           "https://res.cloudinary.com/dikbaiqql/video/upload/f_auto,q_auto/v1781984338/Screen_Recording_2026-06-21_023327_gnq4ht.mp4",
@@ -395,8 +404,8 @@ export const skillCategories: SkillCategory[] = [
         ],
         link: "https://drive.google.com/file/d/1zzuZuAlbGd42ozWmQjB-MlHGWyUmCFcf/view?usp=drive_link",
       },
-      { // FIXX
-      id: "agrotwin-tomato-expert-system",
+      {
+        id: "agrotwin-tomato-expert-system",
       title: "AgroTwin – Smart Assistant for Tomato Plant Care",
       shortDesc:
         "Sistem Digital Twin berbasis AI Reasoning (Sistem Pakar) untuk diagnosis dan rekomendasi budidaya tomat yang cerdas, holistik, dan transparan.",
@@ -420,15 +429,15 @@ export const skillCategories: SkillCategory[] = [
         "Produktivitas tomat nasional masih jauh di bawah potensi idealnya akibat kompleksitas manajemen lingkungan mikro dan serangan Organisme Pengganggu Tanaman (OPT). Teknologi pertanian yang ada memiliki keterbatasan: sistem IoT umumnya hanya berfungsi sebagai alat pemantauan (monitoring), sedangkan AI berbasis Deep Learning seringkali bersifat black box sehingga sulit dipahami alasannya oleh petani.",
       solution:
         "Merancang AgroTwin, sebuah sistem Digital Twin pertanian berbasis AI Reasoning (Sistem Pakar) yang mengintegrasikan data simulasi lingkungan (pH tanah, suhu, kelembapan) dengan gejala visual tanaman. Menggunakan algoritma Forward Chaining untuk penalaran logis dan Certainty Factor (CF) untuk mengelola ketidakpastian data gejala, sehingga menghasilkan diagnosis dengan tingkat keyakinan terukur dan rekomendasi perawatan yang explainable.",
-      image: "/assets/project/WebDev/overview2.png", // <-- Muncul di card depan
+      image: "/assets/project/WebDev/overview2.png",
       gallery: [
         "https://res.cloudinary.com/dikbaiqql/video/upload/f_auto,q_auto/v1781942459/Screen_Recording_2026-06-20_145105_ep4afi.mp4",
         "https://res.cloudinary.com/dikbaiqql/video/upload/f_auto,q_auto/v1781942506/Screen_Recording_2026-06-20_145930_vqwoch.mp4",
       ],
       link: "https://drive.google.com/file/d/1Fdpb-KRso9ZkPT6BCoYN_-vPsgmTRyM_/view?usp=sharing",
     },
-    { // FIXX
-      id: "watch-id-film-platform",
+      {
+        id: "watch-id-film-platform",
       title: "Watch.id – Film & TV Show Information Platform",
       shortDesc:
         "Platform informasi film dan TV show berbasis IMDb dataset dengan arsitektur database multi-stage, Full-Text Search, dan Role-Based Access Control (RBAC).",
@@ -451,11 +460,10 @@ export const skillCategories: SkillCategory[] = [
         "Pengelolaan data film dan acara televisi dalam skala besar rentan terhadap redundansi data mentah, inkonsistensi atribut, serta risiko kesalahan publikasi akibat belum terpisahnya tanggung jawab antara tim input data, validator, dan pengguna publik.",
       solution:
         "Merancang sistem basis data multi-stage di SQL Server (BRIDGE, INTEGRATED, APP) untuk normalisasi data dan pemisahan logika aplikasi, dilengkapi Role-Based Access Control (RBAC) untuk alur validasi publikasi serta Full-Text Search dan stored procedure JSON untuk pencarian cepat di antarmuka Next.js.",
-      image: "/assets/project/WebDev/overview3.png", // <-- Sesuaikan path gambar card depan
+      image: "/assets/project/WebDev/overview3.png",
       gallery: [
         "https://res.cloudinary.com/dikbaiqql/video/upload/f_auto,q_auto/v1781934961/Screen_Recording_2025-12-30_220634_de7xnq.mp4",
       ],
-      link: "", // <-- Isi link laporan/repo jika ada
     },
     ],
   },

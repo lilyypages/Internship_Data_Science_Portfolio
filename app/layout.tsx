@@ -25,10 +25,41 @@ const inter = Inter({
   weight: ["400", "500", "600"],
 });
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : undefined);
+
 export const metadata: Metadata = {
-  title: "Data Science Portfolio | UNS 2027",
+  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
+  title: "Data Science Portfolio | Kelompok 05 · UNS 2027",
   description:
-    "Exploring data, engineering solutions, and transforming ideas into meaningful impact.",
+    "Portfolio Magang Berdampak Kelompok 05 Sains Data UNS 2027 — Data Science & AI, Data Analytics & BI, Big Data Engineering, dan Web Development.",
+  keywords: [
+    "Data Science",
+    "Portfolio",
+    "Sains Data UNS",
+    "Magang Berdampak",
+    "Machine Learning",
+    "Data Analytics",
+    "Data Engineering",
+    "Business Intelligence",
+  ],
+  openGraph: {
+    title: "Data Science Portfolio | Kelompok 05 · UNS 2027",
+    description:
+      "Bridging data, technology, and innovation through real-world projects in Data Science, Analytics, Big Data Engineering, and Web Development.",
+    type: "website",
+    locale: "id_ID",
+    siteName: "Data Science Portfolio UNS 2027",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Data Science Portfolio | Kelompok 05 · UNS 2027",
+    description:
+      "Bridging data, technology, and innovation through real-world projects.",
+  },
 };
 
 export default function RootLayout({
