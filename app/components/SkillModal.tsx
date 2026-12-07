@@ -43,6 +43,7 @@ export default function SkillModal({ skill, categoryLabel, onClose }: Props) {
 
   useEffect(() => {
     const previousFocus = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
     closeBtnRef.current?.focus();
 
     if (scrollRef.current) {
@@ -64,7 +65,7 @@ export default function SkillModal({ skill, categoryLabel, onClose }: Props) {
 
     return () => {
       document.removeEventListener("keydown", handleKey);
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
       previousFocus?.focus();
     };
   }, [onClose, nextImg, prevImg]);
@@ -79,7 +80,7 @@ export default function SkillModal({ skill, categoryLabel, onClose }: Props) {
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
-        aria-labelledby="modal-title"
+        aria-labelledby="skill-modal-title"
       >
         <button
           ref={closeBtnRef}
@@ -109,10 +110,12 @@ export default function SkillModal({ skill, categoryLabel, onClose }: Props) {
               ) : (
                 <div className="carousel-image-wrap">
                   <Image
+                    key={currentMedia}
                     src={currentMedia}
                     alt={`${skill.title} - ${safeIdx + 1}`}
                     fill
                     sizes="(max-width: 900px) 92vw, 860px"
+                    quality={85}
                     className="carousel-image"
                     priority
                   />
@@ -149,7 +152,7 @@ export default function SkillModal({ skill, categoryLabel, onClose }: Props) {
             <span className="modal-category">{categoryLabel}</span>
 
             <div className="modal-title-row">
-              <h2 id="modal-title">{skill.title}</h2>
+              <h2 id="skill-modal-title">{skill.title}</h2>
               {skill.link && (
                 <a
                   href={skill.link}
