@@ -1,5 +1,8 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
+import Navbar from "./components/Navbar";
 import ProjectsSection from "./components/ProjectsSection";
+import ScrollReveal from "./components/ScrollReveal";
 import { skillCategories } from "@/lib/skills";
 
 const teamMembers = [
@@ -50,22 +53,8 @@ const teamMembers = [
 export default function Home() {
   return (
     <>
-      {/* NAVIGATION */}
-      <header className="navbar">
-        <div className="container navbar-inner">
-          <a href="#home" className="logo">
-            DATA SCIENCE
-          </a>
-          <nav aria-label="Main navigation">
-            <a href="#about">About</a>
-            <a href="#team">Our Team</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact" className="nav-button">
-              Work With Us ↗
-            </a>
-          </nav>
-        </div>
-      </header>
+      <ScrollReveal />
+      <Navbar />
 
       <main>
         {/* HERO */}
@@ -138,16 +127,22 @@ export default function Home() {
         {/* ABOUT */}
         <section className="section about" id="about">
           <div className="container">
-            <div className="section-label">01 / INTRODUCTION</div>
+            <div className="section-label" data-reveal="">
+              01 / INTRODUCTION
+            </div>
             <div className="about-layout">
-              <div>
+              <div data-reveal="">
                 <h2>
                   Data with
                   <br />
                   <em>purpose.</em>
                 </h2>
               </div>
-              <div className="about-description">
+              <div
+                className="about-description"
+                data-reveal=""
+                style={{ "--reveal-delay": "90ms" } as CSSProperties}
+              >
                 <span className="small-label">ABOUT THE PROGRAM</span>
                 <h3>Apa itu Magang Berdampak?</h3>
                 <p>
@@ -176,8 +171,10 @@ export default function Home() {
         {/* TEAM */}
         <section className="section team-section" id="team">
           <div className="container">
-            <div className="section-label">02 / THE PEOPLE</div>
-            <div className="section-heading">
+            <div className="section-label" data-reveal="">
+              02 / THE PEOPLE
+            </div>
+            <div className="section-heading" data-reveal="">
               <h2>
                 Meet our <em>team.</em>
               </h2>
@@ -188,14 +185,23 @@ export default function Home() {
             </div>
 
             <div className="team-grid">
-              {teamMembers.map((m) => (
-                <article className="member-card" key={m.name}>
+              {teamMembers.map((m, i) => (
+                <article
+                  className="member-card"
+                  key={m.name}
+                  data-reveal=""
+                  style={
+                    {
+                      "--reveal-delay": `${(i % 2) * 80}ms`,
+                    } as CSSProperties
+                  }
+                >
                   <div className="member-photo">
                     <Image
                       src={m.image}
                       alt={m.name}
                       fill
-                      sizes="(max-width: 600px) 100vw, 168px"
+                      sizes="(max-width: 600px) 96px, 168px"
                     />
                   </div>
                   <div className="member-info">
@@ -229,7 +235,7 @@ export default function Home() {
 
         {/* CLOSING */}
         <section className="closing" id="contact">
-          <div className="container">
+          <div className="container" data-reveal="">
             <span className="section-label">LET&apos;S COLLABORATE</span>
             <h2>
               Let&apos;s make
